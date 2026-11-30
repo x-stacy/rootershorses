@@ -1,0 +1,26 @@
+name: Discord video test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python render_test.py
+      - name: Upload test video
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          test -n "$DISCORD_WEBHOOK_URL"
+          curl --fail --silent --show-error --output /dev/null --max-time 120 \
+            -F 'payload_json={"content":"Race #000 (test)","allowed_mentions":{"parse":[]}}' \
+            -F 'files[0]=@race-test.mp4;type=video/mp4' \
+            "$DISCORD_WEBHOOK_URL?wait=true"

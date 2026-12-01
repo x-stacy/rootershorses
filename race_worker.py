@@ -21,6 +21,7 @@ def generate(layout_seed, physics_seed):
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--no-sandbox'])
         page = browser.new_page()
         html = (root / 'race-engine.html').read_text()
+        html = html.replace('<script src="horse-assets/roster.js?v=1"></script>', '<script>'+ (root/'horse-assets'/'roster.js').read_text() +'</script>')
         for asset in (root / 'horse-assets').glob('*.png'):
             html = html.replace('horse-assets/' + asset.name, 'data:image/png;base64,' + base64.b64encode(asset.read_bytes()).decode())
         page.set_content(html)
@@ -44,7 +45,7 @@ def main():
         raise RuntimeError('Existing race has no replay. Do not overwrite it; inspect in Supabase.')
     layout_seed, physics_seed = secrets.randbits(32), secrets.randbits(32)
     course, result = generate(layout_seed, physics_seed)
-    race_id = rpc('rooters_race_worker_create', {'p_start': schedule['starts_at'], 'p_lock': schedule['locks_at'], 'p_horses': course['contestants'], 'p_type': course['type'], 'p_course': course['course'], 'p_seed': f'{layout_seed}:{physics_seed}', 'p_version': 'rooters-v6-worker-1'})
+    race_id = rpc('rooters_race_worker_create', {'p_start': schedule['starts_at'], 'p_lock': schedule['locks_at'], 'p_horses': course['contestants'], 'p_type': course['type'], 'p_course': course['course'], 'p_seed': f'{layout_seed}:{physics_seed}', 'p_version': 'rooters-v6-worker-2'})
     rpc('rooters_race_worker_result', {'p_race': race_id, 'p_winner': result['winner'], 'p_duration': result['duration'], 'p_replay': result['replay']})
     print(f'Race {race_id} prepared successfully. Result remains private.')
 

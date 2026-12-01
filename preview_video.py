@@ -47,7 +47,15 @@ def audio(race, length):
     for i in range(1,len(frames)):
         if any(w['type']=='break' and frames[i-1][18+j]>0 and frames[i][18+j]==0 for j,w in enumerate(walls)):
             add('Break',3+min(duration,i*interval))
+    for i, frame in enumerate(frames):
+        index = 18 + len(walls)
+        bits = frame[index] if len(frame) > index else 0
+        if bits & 1:
+            add('WallBump', 3 + min(duration, i * interval), .18)
+        if bits & 2:
+            add('HorseBump', 3 + min(duration, i * interval), .25)
     if race['planned_winner']:
+
         add('Fanfare',3+duration)
     np.clip(mix,-1,1,out=mix)
     mix.tofile('preview-audio.raw')
@@ -61,6 +69,7 @@ def render(race):
         browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox','--allow-file-access-from-files'])
         page=browser.new_page()
         html = (root/'video-render.html').read_text()
+        html = html.replace('<script src="horse-assets/roster.js?v=1"></script>', '<script>'+ (root/'horse-assets'/'roster.js').read_text() +'</script>')
         for asset in assets.glob('*.png'):
             html = html.replace('horse-assets/' + asset.name, 'data:image/png;base64,' + base64.b64encode(asset.read_bytes()).decode())
         page.set_content(html)

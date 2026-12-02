@@ -26,13 +26,16 @@ def audio(race, length):
     rate = 24000
     mix = np.zeros(math.ceil(length * rate), dtype=np.float32)
     clips = {}
-    def add(name, t, volume=.65):
+    def add(name, t, volume=.65, pitch=1):
         if name not in clips:
             file = assets / ('Fanfare(1).mp3' if name == 'Fanfare' else name + '.wav')
             raw = subprocess.check_output(['ffmpeg','-v','error','-i',str(file),'-f','f32le','-ac','1','-ar',str(rate),'-'])
             clips[name] = np.frombuffer(raw, dtype=np.float32)
         start = int(t * rate)
-        clip = clips[name][:max(0, len(mix)-start)]
+        clip = clips[name]
+        if pitch != 1:
+            clip = np.interp(np.arange(0, len(clip), pitch), np.arange(len(clip)), clip)
+        clip = clip[:max(0, len(mix)-start)]
         mix[start:start+len(clip)] += clip * volume
     for t in range(3):
         add('Countdown', t)
@@ -41,22 +44,44 @@ def audio(race, length):
     walls = race['course']['walls']
     frames = race['replay']['frames']
     interval = race['replay']['interval_ms']/1000
+    priority = [(0, 'Countdown'), (1, 'Countdown'), (2, 'Countdown'), (3, 'Go')]
     if any(w['type']=='gate' for w in walls):
         for i in range(1, math.ceil(duration/2.5)):
-            add('GateOpen' if i%2 else 'GateClose', 3+i*2.5)
+            priority.append((3+i*2.5, 'GateOpen' if i%2 else 'GateClose'))
     for i in range(1,len(frames)):
         if any(w['type']=='break' and frames[i-1][18+j]>0 and frames[i][18+j]==0 for j,w in enumerate(walls)):
-            add('Break',3+min(duration,i*interval))
+            priority.append((3+min(duration,i*interval), 'Break'))
+    if race['planned_winner']:
+        priority.append((3+duration, 'Fanfare'))
+    for t, name in priority[4:]:
+        add(name,t)
+    windows = sorted((t, t+max(.25,len(clips[name])/rate)) for t,name in priority)
+    rules = {1: ('WallBump', .15, .3, .286009, .20), 2: ('HorseBump', .30, .4, .469229, .05)}
+    last = {1: -math.inf, 2: -math.inf}
+    last_bump = -math.inf
+    blocked_until = -math.inf
+    window = 0
+    rng = np.random.default_rng(int(race.get('id',0)))
     for i, frame in enumerate(frames):
+        t = 3+i*interval
+        if t >= 3+duration:
+            break
+        while window < len(windows) and windows[window][0] <= t:
+            blocked_until = max(blocked_until,windows[window][1])
+            window += 1
         index = 18 + len(walls)
         bits = frame[index] if len(frame) > index else 0
-        if bits & 1:
-            add('WallBump', 3 + min(duration, i * interval), .18)
-        if bits & 2:
-            add('HorseBump', 3 + min(duration, i * interval), .25)
-    if race['planned_winner']:
-
-        add('Fanfare',3+duration)
+        kind = 2 if bits & 2 else 1 if bits & 1 else 0
+        if not kind or t < blocked_until or t-last_bump < .15-1e-8:
+            continue
+        name, volume, cooldown, clip_duration, variation = rules[kind]
+        pitch = 1+rng.uniform(-variation,variation)
+        if t-last[kind] < max(cooldown,clip_duration/(1-variation))-1e-8:
+            continue
+        if window < len(windows) and t+clip_duration/pitch > windows[window][0]:
+            continue
+        add(name,t,volume,pitch)
+        last[kind] = last_bump = t
     np.clip(mix,-1,1,out=mix)
     mix.tofile('preview-audio.raw')
 

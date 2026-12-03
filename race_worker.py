@@ -16,7 +16,7 @@ def rpc(name, data=None):
         raw = response.read()
         return json.loads(raw) if raw else None
 
-def generate(layout_seed, physics_seed):
+def generate(layout_seed, physics_seed, overrides=None):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--no-sandbox'])
         page = browser.new_page()
@@ -25,7 +25,7 @@ def generate(layout_seed, physics_seed):
         for asset in (root / 'horse-assets').glob('*.png'):
             html = html.replace('horse-assets/' + asset.name, 'data:image/png;base64,' + base64.b64encode(asset.read_bytes()).decode())
         page.set_content(html)
-        course = page.evaluate('([a,b])=>window.prepareRace(a,b)', [layout_seed, physics_seed])
+        course = page.evaluate('([a,b,c])=>window.prepareRace(a,b,c)', [layout_seed, physics_seed, overrides or {}])
         result = page.evaluate('()=>window.simulateRace()')
         browser.close()
         return course, result
@@ -44,7 +44,8 @@ def main():
     if schedule.get('id'):
         raise RuntimeError('Existing race has no replay. Do not overwrite it; inspect in Supabase.')
     layout_seed, physics_seed = secrets.randbits(32), secrets.randbits(32)
-    course, result = generate(layout_seed, physics_seed)
+    overrides = rpc('rooters_admin_worker_override', {'p_start': schedule['starts_at']})
+    course, result = generate(layout_seed, physics_seed, overrides)
     race_id = rpc('rooters_race_worker_create', {'p_start': schedule['starts_at'], 'p_lock': schedule['locks_at'], 'p_horses': course['contestants'], 'p_type': course['type'], 'p_course': course['course'], 'p_seed': f'{layout_seed}:{physics_seed}', 'p_version': 'rooters-v6-worker-2'})
     rpc('rooters_race_worker_result', {'p_race': race_id, 'p_winner': result['winner'], 'p_duration': result['duration'], 'p_replay': result['replay']})
     print(f'Race {race_id} prepared successfully. Result remains private.')

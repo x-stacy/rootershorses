@@ -383,5 +383,10 @@ window.rootersHorseRoster = [
     "name": "Unused",
     "src": "horse-assets/unused.png",
     "displayName": "Unused"
+  },
+  {
+    "name": "Warrior Crossing Time",
+    "src": "horse-assets/Warrior_Crossing_Time_3275a932.png",
+    "displayName": "Warrior Crossing Time"
   }
 ];

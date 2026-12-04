@@ -388,5 +388,140 @@ window.rootersHorseRoster = [
     "name": "Warrior Crossing Time",
     "src": "horse-assets/Warrior_Crossing_Time_3275a932.png",
     "displayName": "Warrior Crossing Time"
+  },
+  {
+    "name": "Best Day Ever",
+    "src": "horse-assets/best_day_ever.png",
+    "displayName": "Best Day Ever"
+  },
+  {
+    "name": "Halftime Show",
+    "src": "horse-assets/Halftime_Show.png",
+    "displayName": "Halftime Show"
+  },
+  {
+    "name": "Super Soda Float",
+    "src": "horse-assets/Super_Soda_Float.png",
+    "displayName": "Super Soda Float"
+  },
+  {
+    "name": "Floating Island",
+    "src": "horse-assets/Floating_Island.png",
+    "displayName": "Floating Island"
+  },
+  {
+    "name": "Out Of Bounds",
+    "src": "horse-assets/Out_Of_Bounds.png",
+    "displayName": "Out Of Bounds"
+  },
+  {
+    "name": "7 Years Bad Luck",
+    "src": "horse-assets/7_Years_Bad_Luck.png",
+    "displayName": "7 Years Bad Luck"
+  },
+  {
+    "name": "As Seen On TV",
+    "src": "horse-assets/As_Seen_On_TV.png",
+    "displayName": "As Seen On TV"
+  },
+  {
+    "name": "Hawk Two-A-Them",
+    "src": "horse-assets/Hawk_Two_A_Them.png",
+    "displayName": "Hawk Two-A-Them"
+  },
+  {
+    "name": "Kitsch Hornet",
+    "src": "horse-assets/Kitsch_Hornet.png",
+    "displayName": "Kitsch Hornet"
+  },
+  {
+    "name": "Makafushigi Adventure",
+    "src": "horse-assets/Makafushigi_Adventure.png",
+    "displayName": "Makafushigi Adventure"
+  },
+  {
+    "name": "Like The Dance Move",
+    "src": "horse-assets/Like_The_Dance_Move.png",
+    "displayName": "Like The Dance Move"
+  },
+  {
+    "name": "Kataheshi's Monster",
+    "src": "horse-assets/Kataheshis_Monster.png",
+    "displayName": "Kataheshi's Monster"
+  },
+  {
+    "name": "Overbearing Quota",
+    "src": "horse-assets/Overbearing_Quota.png",
+    "displayName": "Overbearing Quota"
+  },
+  {
+    "name": "Ember For This Cember",
+    "src": "horse-assets/Ember_For_This_Cember.png",
+    "displayName": "Ember For This Cember"
+  },
+  {
+    "name": "Warning Label",
+    "src": "horse-assets/Warning_Label.png",
+    "displayName": "Warning Label"
+  },
+  {
+    "name": "Cheesed To Meet You!",
+    "src": "horse-assets/Cheesed_To_Meet_You.png",
+    "displayName": "Cheesed To Meet You!"
+  },
+  {
+    "name": "Monsieur Magnifique!",
+    "src": "horse-assets/Monsieur_Magnifique.png",
+    "displayName": "Monsieur Magnifique!"
+  },
+  {
+    "name": "Man-Child Madness",
+    "src": "horse-assets/Man-Child_Madness.png",
+    "displayName": "Man-Child Madness"
+  },
+  {
+    "name": "Make Believe",
+    "src": "horse-assets/Make_Believe.png",
+    "displayName": "Make Believe"
+  },
+  {
+    "name": "Worthless",
+    "src": "horse-assets/Worthless.png",
+    "displayName": "Worthless"
+  },
+  {
+    "name": "Polygonal Prose",
+    "src": "horse-assets/Polygonal_Prose.png",
+    "displayName": "Polygonal Prose"
+  },
+  {
+    "name": "Shape Of His Smile",
+    "src": "horse-assets/Shape_Of_His_Smile.png",
+    "displayName": "Shape Of His Smile"
+  },
+  {
+    "name": "THIS BELIEF",
+    "src": "horse-assets/THIS_BELIEF.png",
+    "displayName": "THIS BELIEF"
+  },
+  {
+    "name": "Electronic Equine",
+    "src": "horse-assets/Electronic_Equine.png",
+    "displayName": "Electronic Equine"
+  },
+  {
+    "name": "Traversing Tree",
+    "src": "horse-assets/Traversing_Tree.png",
+    "displayName": "Traversing Tree"
+  },
+  {
+    "name": "NON BINARY",
+    "src": "horse-assets/NON_BINARY.png",
+    "displayName": "NON BINARY"
+  },
+  {
+    "name": "Brand-Deal Breakout",
+    "src": "horse-assets/Brand-Deal_Breakout.png",
+    "displayName": "Brand-Deal Breakout"
   }
 ];

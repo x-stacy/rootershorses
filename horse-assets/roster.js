@@ -693,5 +693,10 @@ window.rootersHorseRoster = [
     "name": "Trickster Mode",
     "src": "horse-assets/Trickster_Mode.png",
     "displayName": "Trickster Mode"
+  },
+  {
+    "name": "Best In Show",
+    "src": "horse-assets/Best_In_Show.png",
+    "displayName": "Best In Show"
   }
 ];

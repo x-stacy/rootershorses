@@ -259,11 +259,11 @@ window.rootersHorseRoster = [
     "src": "horse-assets/Nights_Mare.png",
     "displayName": "Night's Mare"
   },
-{
-  "name": "Nyan Express",
-  "src": "horse-assets/Nyan_Express.png",
-  "displayName": "Skyward Jubilance"
-},
+  {
+    "name": "Nyan Express",
+    "src": "horse-assets/Nyan_Express.png",
+    "displayName": "Skyward Jubilance"
+  },
   {
     "name": "Olive Branch",
     "src": "horse-assets/Olive_Branch.png",
@@ -523,5 +523,175 @@ window.rootersHorseRoster = [
     "name": "Brand-Deal Breakout",
     "src": "horse-assets/Brand-Deal_Breakout.png",
     "displayName": "Brand-Deal Breakout"
+  },
+  {
+    "name": "Fat And Purple",
+    "src": "horse-assets/Fat_And_Purple.png",
+    "displayName": "Fat And Purple"
+  },
+  {
+    "name": "The Cash Cow",
+    "src": "horse-assets/The_Cash_Cow.png",
+    "displayName": "The Cash Cow"
+  },
+  {
+    "name": "Dancefloor Picnic",
+    "src": "horse-assets/Dancefloor_Picnic.png",
+    "displayName": "Dancefloor Picnic"
+  },
+  {
+    "name": "Muscle Juggler",
+    "src": "horse-assets/Muscle_Juggler.png",
+    "displayName": "Muscle Juggler"
+  },
+  {
+    "name": "Synthetic Faith",
+    "src": "horse-assets/Synthetic_Faith.png",
+    "displayName": "Synthetic Faith"
+  },
+  {
+    "name": "2Many 2Bear",
+    "src": "horse-assets/2Many_2Bear.png",
+    "displayName": "2Many 2Bear"
+  },
+  {
+    "name": "Final Girl",
+    "src": "horse-assets/Final_Girl.png",
+    "displayName": "Final Girl"
+  },
+  {
+    "name": "Little Carpet Smear",
+    "src": "horse-assets/Little_Carpet_Smear.png",
+    "displayName": "Little Carpet Smear"
+  },
+  {
+    "name": "Termite Might",
+    "src": "horse-assets/Termite_Might.png",
+    "displayName": "Termite Might"
+  },
+  {
+    "name": "Sakura Bukushin O",
+    "src": "horse-assets/Sakura_Bukushin_O.png",
+    "displayName": "Sakura Bukushin O"
+  },
+  {
+    "name": "Ten Drink Minimum",
+    "src": "horse-assets/Ten_Drink_Minimum.png",
+    "displayName": "Ten Drink Minimum"
+  },
+  {
+    "name": "The Lapping Lazuli",
+    "src": "horse-assets/The_Lapping_Lazuli.png",
+    "displayName": "The Lapping Lazuli"
+  },
+  {
+    "name": "Mourning An Anybody",
+    "src": "horse-assets/Mourning_An_Anybody.png",
+    "displayName": "Mourning An Anybody"
+  },
+  {
+    "name": "Lost In Shadow",
+    "src": "horse-assets/Lost_In_Shadow.png",
+    "displayName": "Lost In Shadow"
+  },
+  {
+    "name": "Sulfuric Asset",
+    "src": "horse-assets/Sulfuric_Asset.png",
+    "displayName": "Sulfuric Asset"
+  },
+  {
+    "name": "Chaos Theory",
+    "src": "horse-assets/Chaos_Theory.png",
+    "displayName": "Chaos Theory"
+  },
+  {
+    "name": "Hand Of God",
+    "src": "horse-assets/Hand_Of_God.png",
+    "displayName": "Hand Of God"
+  },
+  {
+    "name": "Gone Phishing",
+    "src": "horse-assets/Gone_Phishing.png",
+    "displayName": "Gone Phishing"
+  },
+  {
+    "name": "Dusty Magic",
+    "src": "horse-assets/Dusty_Magic.png",
+    "displayName": "Dusty Magic"
+  },
+  {
+    "name": "Dust Of The Day",
+    "src": "horse-assets/Dust_Of_The_Day.png",
+    "displayName": "Dust Of The Day"
+  },
+  {
+    "name": "Get Them Fries",
+    "src": "horse-assets/Get_Them_Fries.png",
+    "displayName": "Get Them Fries"
+  },
+  {
+    "name": "Bounty Board",
+    "src": "horse-assets/Bounty_Board.png",
+    "displayName": "Bounty Board"
+  },
+  {
+    "name": "Tongue In Cheek",
+    "src": "horse-assets/Tongue_In_Cheek.png",
+    "displayName": "Tongue In Cheek"
+  },
+  {
+    "name": "Septet Discharge",
+    "src": "horse-assets/Septet_Discharge.png",
+    "displayName": "Septet Discharge"
+  },
+  {
+    "name": "xX_ALPHABOXGAMER_Xx",
+    "src": "horse-assets/xX_ALPHABOXGAMER_Xx.png",
+    "displayName": "xX_ALPHABOXGAMER_Xx"
+  },
+  {
+    "name": "Uptown Skybox",
+    "src": "horse-assets/Uptown_Skybox.png",
+    "displayName": "Uptown Skybox"
+  },
+  {
+    "name": "Attentive Chorus",
+    "src": "horse-assets/Attentive_Chorus.png",
+    "displayName": "Attentive Chorus"
+  },
+  {
+    "name": "Everywhere For You",
+    "src": "horse-assets/Everywhere_For_You.png",
+    "displayName": "Everywhere For You"
+  },
+  {
+    "name": "Who Was In The Right",
+    "src": "horse-assets/Who_Was_In_The_Right.png",
+    "displayName": "Who Was In The Right"
+  },
+  {
+    "name": "On Drury Lane",
+    "src": "horse-assets/On_Drury_Lane.png",
+    "displayName": "On Drury Lane"
+  },
+  {
+    "name": "WE CALLED IT BATTAT",
+    "src": "horse-assets/WE_CALLED_IT_BATTAT.png",
+    "displayName": "WE CALLED IT BATTAT"
+  },
+  {
+    "name": "Heart Pounding Breathless",
+    "src": "horse-assets/Heart_Pounding_Breathless.png",
+    "displayName": "Heart Pounding Breathless"
+  },
+  {
+    "name": "ACT OF A THINLY PIERCED HEART",
+    "src": "horse-assets/ACT_OF_A_THINLY_PIERCED_HEART.png",
+    "displayName": "ACT OF A THINLY PIERCED HEART"
+  },
+  {
+    "name": "Trickster Mode",
+    "src": "horse-assets/Trickster_Mode.png",
+    "displayName": "Trickster Mode"
   }
 ];

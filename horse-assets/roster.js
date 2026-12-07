@@ -259,11 +259,11 @@ window.rootersHorseRoster = [
     "src": "horse-assets/Nights_Mare.png",
     "displayName": "Night's Mare"
   },
-  {
-    "name": "Nyan Express",
-    "src": "horse-assets/Nyan_Express.png",
-    "displayName": "Nyan Express"
-  },
+{
+  "name": "Nyan Express",
+  "src": "horse-assets/Nyan_Express.png",
+  "displayName": "Skyward Jubilance"
+},
   {
     "name": "Olive Branch",
     "src": "horse-assets/Olive_Branch.png",
